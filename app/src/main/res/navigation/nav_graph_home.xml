@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/listaFragment">
+
+    <fragment
+        android:id="@+id/listaFragment"
+        android:name="com.example.app_task_idat.ui.task.TaskFragment"
+        android:label="Tareas" />
+
+    <fragment
+        android:id="@+id/statisticsFragment"
+        android:name="com.example.app_task_idat.ui.statistics.StatisticsFragment"
+        android:label="Estadisticas" />
+
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="com.example.app_task_idat.ui.profile.ProfileFragment"
+        android:label="Perfil" />
+
+</navigation>

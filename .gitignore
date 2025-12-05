@@ -1,0 +1,70 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.aapt
+
+# ART/Dalvik related files
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+
+# Gradle files
+.gradle/
+build/
+!gradle-wrapper.jar
+!gradlew
+!gradlew.bat
+gradle-app.setting
+
+# Local configuration
+local.properties
+
+# IntelliJ / Android Studio config
+.idea/
+*.iml
+*.iws
+
+# Log files
+*.log
+
+# Android Studio captures
+captures/
+
+# Keystore (IMPORTANT: no subir claves de firma)
+*.jks
+*.keystore
+
+# Annotation processor
+.navigation/
+.repository/
+
+# NDK
+obj/
+
+
+# Windows files
+Thumbs.db
+Desktop.ini
+
+# macOS files
+.DS_Store
+
+# Linux files
+*~
+
+# Crashlytics
+fabric.properties
+
+# Gradle caches
+.cxx/
+
+# Jetpack Compose (si no usas, no afecta)
+*.kotlin_module
