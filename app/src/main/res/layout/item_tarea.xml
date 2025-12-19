@@ -1,98 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="4dp">
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    app:strokeWidth="1dp"
+    android:backgroundTint="@color/white">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="@drawable/bg_categoria_item"
-        android:padding="16dp"
-        android:gravity="center_vertical">
+        android:padding="16dp">
 
-        <!-- Contenido de la tarea -->
-        <LinearLayout
+        <!-- Título de la tarea -->
+        <TextView
+            android:id="@+id/txtTitulo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:layout_marginEnd="8dp"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end"
+            tools:text="Comprar materiales"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Título -->
+        <!-- Descripción -->
+        <TextView
+            android:id="@+id/txtDescripcion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#666666"
+            android:textSize="14sp"
+            android:maxLines="3"
+            android:ellipsize="end"
+            tools:text="Comprar papel, bolígrafos y carpetas para la oficina"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtTitulo" />
+
+        <!-- Contenedor de fechas -->
+        <LinearLayout
+            android:id="@+id/layoutFechas"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtDescripcion">
+
+            <!-- Fecha de vencimiento -->
             <TextView
-                android:id="@+id/tvTitulo"
+                android:id="@+id/txtFechaVencimiento"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Comprar ingredientes para la cena"
-                android:textColor="#1f1f1f"
-                android:textSize="16sp"
+                android:layout_marginStart="4dp"
+                android:textColor="#FF6B6B"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:maxLines="2"
-                android:ellipsize="end" />
+                tools:text="📅 Vence: 08/12/2025" />
 
-            <!-- Descripción -->
+            <!-- Separador -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="12dp"
+                android:background="#E0E0E0" />
+
+            <!-- Fecha de creación -->
             <TextView
-                android:id="@+id/tvDescripcion"
+                android:id="@+id/txtFechaCreacion"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ir al supermercado"
-                android:textColor="#666666"
-                android:textSize="14sp"
-                android:layout_marginTop="4dp"
-                android:maxLines="2"
-                android:ellipsize="end" />
+                android:textColor="#999999"
+                android:textSize="12sp"
+                tools:text="Creada: 07/12/2025" />
 
-            <!-- Chips de Categoría y Fecha -->
-            <com.google.android.material.chip.ChipGroup
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:singleLine="true"
-                app:chipSpacing="8dp">
-
-                <!-- Chip Categoría -->
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/tvCategoria"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Trabajo"
-                    android:textSize="12sp"
-                    app:chipBackgroundColor="#F5F5F5"
-                    app:chipStrokeWidth="0dp"
-                    app:chipMinHeight="28dp"
-                    app:chipIconSize="8dp"
-
-                    style="@style/Widget.MaterialComponents.Chip.Action" />
-
-                <!-- Chip Fecha -->
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/tvFechaVencimiento"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📅 30 Nov"
-                    android:textSize="12sp"
-                    app:chipBackgroundColor="#F5F5F5"
-                    app:chipStrokeWidth="0dp"
-                    app:chipMinHeight="28dp"
-
-                    app:chipIconSize="12dp"
-                    style="@style/Widget.MaterialComponents.Chip.Action" />
-
-            </com.google.android.material.chip.ChipGroup>
         </LinearLayout>
 
-    </LinearLayout>
+        <!-- Botón Completar (solo visible si NO está completada) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCompletar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="✓ Marcar como Completada"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:backgroundTint="#43e97b"
+            app:cornerRadius="8dp"
+            app:iconGravity="textStart"
+            app:iconTint="@android:color/white"
+            android:visibility="visible"
+            tools:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutFechas" />
 
-    <!-- Barra de color lateral -->
-    <View
-        android:id="@+id/viewBarraLateral"
-        android:layout_width="4dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
-        android:background="#FF6B6B" />
+        <!-- Badge de estado completada (solo visible si está completada) -->
+        <TextView
+            android:id="@+id/badgeCompletada"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
 
-</androidx.cardview.widget.CardView>
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="✓ Completada"
+            android:textColor="#43e97b"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutFechas" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

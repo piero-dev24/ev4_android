@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     app:startDestination="@id/listaFragment">
 
     <fragment
@@ -16,6 +17,23 @@
     <fragment
         android:id="@+id/perfilFragment"
         android:name="com.example.app_task_idat.ui.profile.ProfileFragment"
-        android:label="Perfil" />
+        android:label="Perfil"
+        tools:layout="@layout/fragment_profile">
 
+        <!-- ACCIÓN PARA NAVEGAR A CATEGORÍAS -->
+        <action
+            android:id="@+id/action_profileFragment_to_categoriesFragment"
+            app:destination="@id/categoriesFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+
+    <!-- NUEVO FRAGMENT DE CATEGORÍAS -->
+    <fragment
+        android:id="@+id/categoriesFragment"
+        android:name="com.example.app_task_idat.ui.categorias.CategoriasFragment"
+        android:label="Mis Categorías"
+        tools:layout="@layout/fragment_categorias" />
 </navigation>

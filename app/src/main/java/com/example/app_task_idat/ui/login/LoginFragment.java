@@ -81,28 +81,60 @@ public class LoginFragment extends Fragment {
             Intent signInIntent = googleSignInClient.getSignInIntent();
             startActivityForResult(signInIntent, GOOGLE_SIGN_IN_CODE);
         });
-
+        binding.btnSignIn.setOnClickListener(v -> {
+            loginWithEmailPassword();
+        });
         observeViewModel();
 
     }
-    private void observeViewModel() {
-        viewModel.getUser().observe(getViewLifecycleOwner(), user -> {
-            if (user != null) {
+    private void loginWithEmailPassword() {
+        String email = binding.txtEmail.getEditText().getText().toString().trim();
+        String password = binding.txtPassword.getEditText().getText().toString().trim();
 
-                // Ir a HomeActivity
+
+        if (email.isEmpty()) {
+            binding.txtEmail.setError("Ingrese su email");
+            return;
+        }
+
+        if (password.isEmpty()) {
+            binding.txtPassword.setError("Ingrese su contraseña");
+            return;
+        }
+
+
+        binding.txtEmail.setError(null);
+        binding.txtPassword.setError(null);
+
+        viewModel.login(email, password);
+    }
+
+
+    private void observeViewModel() {
+        viewModel.getUser().observe(getViewLifecycleOwner(), firebaseUser -> {
+            if (firebaseUser != null) {
                 Intent intent = new Intent(getActivity(), HomeActivity.class);
                 startActivity(intent);
                 getActivity().finish();
-
+            }
+        });
+        // 🔥 ESTE es el que debes usar
+        viewModel.getUsuarioBackend().observe(getViewLifecycleOwner(), usuario -> {
+            if (usuario != null) {
+                Intent intent = new Intent(getActivity(), HomeActivity.class);
+                startActivity(intent);
+                getActivity().finish();
             }
         });
 
+        // 🔥 Esto para errores
         viewModel.getError().observe(getViewLifecycleOwner(), error -> {
             if (error != null) {
                 Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
             }
         });
     }
+
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {

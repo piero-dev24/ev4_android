@@ -1,70 +1,62 @@
-# Built application files
+# ========================
+# Android / Gradle
+# ========================
 *.apk
 *.aab
 *.ap_
-*.aapt
-
-# ART/Dalvik related files
 *.dex
-
-# Java class files
 *.class
 
-# Generated files
+# Archivos generados
 bin/
 gen/
 out/
 build/
 
-# Gradle files
+# Gradle
 .gradle/
-build/
-!gradle-wrapper.jar
-!gradlew
-!gradlew.bat
-gradle-app.setting
+**/build/
 
-# Local configuration
+# Archivos locales
 local.properties
 
-# IntelliJ / Android Studio config
-.idea/
-*.iml
-*.iws
-
-# Log files
+# Logs
 *.log
 
-# Android Studio captures
-captures/
+# ========================
+# Android Studio / IntelliJ
+# ========================
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/compiler.xml
+.idea/jarRepositories.xml
 
-# Keystore (IMPORTANT: no subir claves de firma)
-*.jks
-*.keystore
+# ========================
+# Kotlin (por si acaso)
+# ========================
+.kotlin/
 
-# Annotation processor
-.navigation/
-.repository/
-
+# ========================
 # NDK
-obj/
-
-
-# Windows files
-Thumbs.db
-Desktop.ini
-
-# macOS files
-.DS_Store
-
-# Linux files
-*~
-
-# Crashlytics
-fabric.properties
-
-# Gradle caches
+# ========================
+.externalNativeBuild/
 .cxx/
 
-# Jetpack Compose (si no usas, no afecta)
-*.kotlin_module
+# ========================
+# Sistema Operativo
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Capturas y outputs
+# ========================
+captures/

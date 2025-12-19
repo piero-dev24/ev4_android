@@ -31,6 +31,8 @@ import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.formatter.ValueFormatter;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,11 +43,10 @@ public class StatisticsFragment extends Fragment {
     private CategoriaEstadisticaAdapter adapter;
 
     private TextView tvCompletadas, tvPendientes, tvProgressText;
-    // ❌ ELIMINAR: tvPorcentaje, tvCompletitudText
     private BarChart barChart;
     private ProgressBar progressBarLoading;
 
-    private final String usuarioId = "YSJ0ODKrjgagkh1D3qoTBWrugiB2";
+    private  String usuarioId;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -55,12 +56,19 @@ public class StatisticsFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+
         super.onViewCreated(view, savedInstanceState);
 
         mViewModel = new ViewModelProvider(this).get(StatisticsViewModel.class);
-
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser != null) {
+            usuarioId = currentUser.getUid();
+            observarDatos(usuarioId);
+        } else {
+            Toast.makeText(getContext(), "Usuario no autenticado", Toast.LENGTH_SHORT).show();
+        }
         initViews(view);
-        observarDatos();
     }
 
     private void initViews(View view) {
@@ -82,8 +90,8 @@ public class StatisticsFragment extends Fragment {
 
     }
 
-    private void observarDatos() {
-        mViewModel.getEstadisticas(usuarioId).observe(getViewLifecycleOwner(), resource -> {
+    private void observarDatos(String usuarioId) {
+        mViewModel.getEstadisticas( usuarioId).observe(getViewLifecycleOwner(), resource -> {
 
             if (resource == null) return;
 
@@ -213,5 +221,12 @@ public class StatisticsFragment extends Fragment {
         // Refrescar el gráfico
         barChart.invalidate();
     }
-
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Cada vez que vuelves a este Fragment, recarga las estadísticas
+        if (usuarioId != null && mViewModel != null) {
+            mViewModel.recargar(usuarioId);
+        }
+    }
 }

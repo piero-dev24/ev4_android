@@ -7,9 +7,18 @@ public class Tarea {
     private String descripcion;
     private Boolean completada;
     private Categoria categoria;
+    private Usuario usuario;
     private String fechaVencimiento;
     private String fechaCreacion;
     private String fechaActualizacion;
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
 
     public Tarea() {}
 

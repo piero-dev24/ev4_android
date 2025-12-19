@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,10 +18,8 @@ import android.widget.Toast;
 import com.example.app_task_idat.R;
 import com.example.app_task_idat.databinding.FragmentRegisterBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
 public class RegisterFragment extends Fragment {
     private FragmentRegisterBinding binding;
-
     private RegisterViewModel mViewModel;
 
     public static RegisterFragment newInstance() {
@@ -40,10 +39,45 @@ public class RegisterFragment extends Fragment {
 
         mViewModel = new ViewModelProvider(this).get(RegisterViewModel.class);
 
+        // Observar los LiveData
+        observeViewModel();
+
         binding.btnRegisterSignUp.setOnClickListener(e -> {
             validateForm();
         });
+    }
 
+    private void observeViewModel() {
+        // Observar errores
+        mViewModel.errorLiveData.observe(getViewLifecycleOwner(), error -> {
+            if (error != null) {
+                Toast.makeText(getContext(), error, Toast.LENGTH_LONG).show();
+            }
+        });
+
+        // Observar registro exitoso
+        mViewModel.userLiveData.observe(getViewLifecycleOwner(), firebaseUser -> {
+            if (firebaseUser != null) {
+                // Usuario registrado exitosamente
+                new MaterialAlertDialogBuilder(getContext())
+                        .setTitle("Registro exitoso")
+                        .setMessage("Tu cuenta ha sido creada correctamente.")
+                        .setIcon(R.drawable.register_success_icon)
+                        .setPositiveButton("OK", (dialog, which) -> {
+                            NavHostFragment.findNavController(this)
+                                    .navigate(R.id.action_registerFragment_to_loginFragment);
+                        })
+                        .setCancelable(false)
+                        .show();
+            }
+        });
+
+        // Opcional: Observar cuando se guarda en el backend
+        mViewModel.usuarioBackendLiveData.observe(getViewLifecycleOwner(), usuario -> {
+            if (usuario != null) {
+                Log.d("RegisterFragment", "Usuario guardado en backend: " + usuario.getEmail());
+            }
+        });
     }
 
     private boolean validateNombre() {
@@ -57,7 +91,6 @@ public class RegisterFragment extends Fragment {
         binding.txtRegisterNombre.setError(null);
         return true;
     }
-
 
     private boolean validateEmail() {
         String email = binding.txtRegisterEmal.getEditText().getText().toString().trim();
@@ -75,6 +108,7 @@ public class RegisterFragment extends Fragment {
         binding.txtRegisterEmal.setError(null);
         return true;
     }
+
     private boolean validatePassword() {
         String pass = binding.txtRegisterPassword.getEditText().getText().toString().trim();
 
@@ -91,6 +125,7 @@ public class RegisterFragment extends Fragment {
         binding.txtRegisterPassword.setError(null);
         return true;
     }
+
     private boolean validateRepitePassword() {
         String pass = binding.txtRegisterPassword.getEditText().getText().toString().trim();
         String repite = binding.txtRegisterRepitePassword.getEditText().getText().toString().trim();
@@ -116,16 +151,19 @@ public class RegisterFragment extends Fragment {
         boolean repiteOk = validateRepitePassword();
 
         if (nombreOk && emailOk && passOk && repiteOk) {
-            new MaterialAlertDialogBuilder(getContext())
-                    .setTitle("Registro exitoso")
-                    .setMessage("Tu cuenta ha sido creada correctamente.")
-                    .setIcon(R.drawable.register_success_icon)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        NavHostFragment.findNavController(this)
-                                .navigate(R.id.action_registerFragment_to_loginFragment);
-                    })
-                    .setCancelable(false)
-                    .show();
+            // Obtener los datos del formulario
+            String nombre = binding.txtRegisterNombre.getEditText().getText().toString().trim();
+            String email = binding.txtRegisterEmal.getEditText().getText().toString().trim();
+            String password = binding.txtRegisterPassword.getEditText().getText().toString().trim();
+
+            // Llamar al ViewModel para registrar
+            mViewModel.register(email, password, nombre);
         }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

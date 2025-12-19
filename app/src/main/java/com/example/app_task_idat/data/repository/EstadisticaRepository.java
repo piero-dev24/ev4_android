@@ -2,6 +2,7 @@ package com.example.app_task_idat.data.repository;
 
 import android.util.Log;
 
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.app_task_idat.data.model.EstadisticaDTO;
@@ -15,10 +16,24 @@ import retrofit2.Response;
 public class EstadisticaRepository {
     private static final String TAG = "EstadisticaRepository";
 
-    public MutableLiveData<Resource<EstadisticaDTO>> obtenerEstadisticas(String usuarioId) {
-        MutableLiveData<Resource<EstadisticaDTO>> data = new MutableLiveData<>();
+    // CAMBIO 1: Mantener una única instancia del LiveData
+    private MutableLiveData<Resource<EstadisticaDTO>> estadisticasLiveData;
 
-        data.setValue(Resource.loading(null));
+    public LiveData<Resource<EstadisticaDTO>> obtenerEstadisticas(String usuarioId) {
+        // CAMBIO 2: Crear el LiveData solo una vez
+        if (estadisticasLiveData == null) {
+            estadisticasLiveData = new MutableLiveData<>();
+        }
+
+        // CAMBIO 3: Siempre cargar datos frescos
+        cargarEstadisticas(usuarioId);
+
+        return estadisticasLiveData;
+    }
+
+    // CAMBIO 4: Método separado para hacer la llamada
+    private void cargarEstadisticas(String usuarioId) {
+        estadisticasLiveData.setValue(Resource.loading(null));
 
         Call<EstadisticaDTO> call = RetrofitClient.getApiService().obtenerEstadisticas(usuarioId);
 
@@ -27,20 +42,18 @@ public class EstadisticaRepository {
             public void onResponse(Call<EstadisticaDTO> call, Response<EstadisticaDTO> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     Log.d(TAG, "Estadísticas obtenidas exitosamente");
-                    data.setValue(Resource.success(response.body()));
+                    estadisticasLiveData.postValue(Resource.success(response.body()));
                 } else {
                     Log.e(TAG, "Error en respuesta: " + response.code());
-                    data.setValue(Resource.error("Error al cargar estadísticas", null));
+                    estadisticasLiveData.postValue(Resource.error("Error al cargar estadísticas", null));
                 }
             }
 
             @Override
             public void onFailure(Call<EstadisticaDTO> call, Throwable t) {
                 Log.e(TAG, "Error de red: " + t.getMessage());
-                data.setValue(Resource.error("Error de conexión: " + t.getMessage(), null));
+                estadisticasLiveData.postValue(Resource.error("Error de conexión: " + t.getMessage(), null));
             }
         });
-
-        return data;
     }
 }
